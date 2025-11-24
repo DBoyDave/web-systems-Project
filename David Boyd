@@ -1,0 +1,1471 @@
+/* ========================================
+   GLOBAL STYLES & RESET
+   ======================================== */
+
+/* Universal box-sizing for consistent element sizing across all browsers */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body: Sets the default font family, line height, and text color for the entire website.
+   The line-height of 1.6 ensures sufficient spacing between lines for readability.
+   The color scheme uses a dark gray (#333) for body text to reduce eye strain compared to pure black.
+   The background color is a light gray (#f4f4f4) that provides subtle contrast with white content areas. */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+}
+
+/* Container: Creates a maximum width container that centers content and provides consistent padding.
+   Max-width of 1200px ensures the content doesn't stretch too wide on large screens, maintaining optimal readability.
+   Auto margins center the container horizontally. */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+
+/* ========================================
+   HEADER STYLES
+   ======================================== */
+
+/* Header: The header contains the site branding and navigation bar.
+   Background uses a gradient from deep blue (#1e3a8a) to darker blue (#1e40af) creating visual interest.
+   Color is set to white for contrast against the dark background.
+   Box-shadow creates subtle depth to separate header from content below. */
+header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* header-content: Wrapper for header content using flexbox for responsive layout.
+   Flex-wrap allows navigation to wrap on smaller screens.
+   Align-items centers items vertically.
+   Gap provides consistent spacing between logo and navigation. */
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Logo section: Contains the site title and tagline.
+   Flex: 1 allows it to grow and take available space.
+   Min-width prevents it from becoming too narrow on small screens. */
+.logo {
+    flex: 1;
+    min-width: 250px;
+}
+
+/* Logo heading: The main site title with no margin to keep layout tight. */
+.logo h1 {
+    font-size: 1.8rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+/* Tagline: Subtitle under the main logo with reduced opacity for visual hierarchy. */
+.tagline {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin: 0;
+}
+
+
+/* ========================================
+   NAVIGATION BAR STYLES
+   ======================================== */
+
+/* Navigation: Main navigation container.
+   Flex-shrink: 0 prevents navigation from shrinking when space is limited. */
+nav {
+    flex-shrink: 0;
+}
+
+/* Navigation list: Removes default list styling and uses flexbox for horizontal layout.
+   Gap provides consistent spacing between navigation items. */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navigation links: Styling for all navigation links.
+   Display: block makes the entire area clickable, not just the text.
+   Padding creates comfortable click targets.
+   Border-radius rounds corners for modern appearance.
+   Transition provides smooth hover effect. */
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    display: block;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-weight: 500;
+}
+
+/* Navigation link hover state: Creates interactive feedback when user hovers.
+   Background color change provides visual confirmation.
+   Transform slightly lifts the element for dynamic feel. */
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Active navigation link: Highlights the current page in the navigation.
+   Uses semi-transparent white background and full opacity for emphasis. */
+nav a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: 600;
+}
+
+
+/* ========================================
+   MAIN CONTENT STYLES
+   ======================================== */
+
+/* Main: Primary content area with background color and padding for spacing. */
+main {
+    background-color: white;
+    min-height: 60vh;
+    padding: 2rem 0;
+}
+
+
+/* ========================================
+   HERO SECTION STYLES (HOME PAGE)
+   ======================================== */
+
+/* Hero section: Large banner section at top of home page.
+   Background gradient creates visual impact.
+   Text-align centers all content.
+   Padding provides generous whitespace. */
+.hero {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    color: white;
+    text-align: center;
+    padding: 4rem 2rem;
+    margin-bottom: 2rem;
+}
+
+/* Hero content: Container for hero text and buttons with max-width for readability. */
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Hero heading: Large, bold heading that grabs attention.
+   Margin-bottom creates space before the description text. */
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+/* Hero paragraph: Descriptive text with larger font size for emphasis. */
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+}
+
+/* CTA buttons container: Flexbox layout for call-to-action buttons.
+   Justify-content centers buttons horizontally.
+   Gap provides spacing between buttons.
+   Flex-wrap allows buttons to stack on small screens. */
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Primary button: Main call-to-action button with white background.
+   Inline-block allows padding while maintaining button appearance.
+   Transition creates smooth hover effect. */
+.btn-primary {
+    background-color: white;
+    color: #1e40af;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    display: inline-block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Primary button hover: Lifts button and adds shadow for interactive feedback. */
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Secondary button: Alternative button style with transparent background and border.
+   Used for less prominent actions. */
+.btn-secondary {
+    background-color: transparent;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border: 2px solid white;
+    border-radius: 5px;
+    font-weight: 600;
+    display: inline-block;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Secondary button hover: Fills background on hover for clear interaction. */
+.btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+}
+
+
+/* ========================================
+   MISSION SECTION STYLES
+   ======================================== */
+
+/* Mission section: Contains mission statement with centered text and comfortable padding. */
+.mission {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: center;
+}
+
+/* Mission heading: Section heading with bottom margin for spacing. */
+.mission h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #1e40af;
+}
+
+/* Mission paragraph: Body text with slightly larger font size for emphasis. */
+.mission p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   IMPACT HIGHLIGHTS SECTION (HOME PAGE)
+   ======================================== */
+
+/* Impact highlights section: Showcases key achievements with padding for spacing. */
+.impact-highlights {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Impact highlights heading: Section title centered with bottom margin. */
+.impact-highlights h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: #1e40af;
+}
+
+/* Highlights grid: CSS Grid layout for responsive card display.
+   Grid-template-columns creates 3 equal columns that adapt to screen size.
+   Gap provides consistent spacing between cards. */
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+/* Highlight card: Individual card with centered content and hover effect.
+   Padding creates comfortable spacing inside each card.
+   Border-radius rounds corners for modern design.
+   Transition enables smooth hover animation. */
+.highlight-card {
+    background-color: #f8fafc;
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Highlight card hover: Lifts card and adds shadow when user hovers. */
+.highlight-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Highlight card icon: Large icon at top of each card.
+   Font-size makes icon prominent.
+   Color matches site theme.
+   Margin-bottom creates space before heading. */
+.highlight-card i {
+    font-size: 3rem;
+    color: #2563eb;
+    margin-bottom: 1rem;
+}
+
+/* Highlight card heading: Title for each highlight card. */
+.highlight-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: #1e40af;
+}
+
+
+/* ========================================
+   CTA SECTION STYLES
+   ======================================== */
+
+/* CTA section: Call-to-action section with gradient background and centered content. */
+.cta-section {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    color: white;
+    text-align: center;
+    padding: 3rem 2rem;
+    margin-top: 2rem;
+}
+
+/* CTA section heading: Large, bold heading for call-to-action. */
+.cta-section h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* CTA section paragraph: Descriptive text with bottom margin for button spacing. */
+.cta-section p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+
+/* ========================================
+   PAGE HEADER STYLES (INTERNAL PAGES)
+   ======================================== */
+
+/* Page header: Standard header for internal pages with gradient background.
+   Used on Our Work, News, and About Us pages. */
+.page-header {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    color: white;
+    text-align: center;
+    padding: 3rem 2rem;
+    margin-bottom: 2rem;
+}
+
+/* Page header heading: Large title for internal pages. */
+.page-header h2 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Page header paragraph: Subtitle or description under main heading. */
+.page-header p {
+    font-size: 1.1rem;
+    opacity: 0.95;
+}
+
+
+/* ========================================
+   PROJECTS SECTION STYLES (OUR WORK PAGE)
+   ======================================== */
+
+/* Projects section: Container for project cards with maximum width and padding. */
+.projects {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Projects heading: Section title with centered text and bottom margin. */
+.projects h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: #1e40af;
+}
+
+/* Project card: Individual project display with background, padding, and rounded corners.
+   Margin-bottom separates cards vertically.
+   Border-left adds colored accent for visual interest. */
+.project-card {
+    display: flex;
+    gap: 2rem;
+    background-color: #f8fafc;
+    padding: 2rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    border-left: 5px solid #2563eb;
+    flex-wrap: wrap;
+}
+
+/* Project image: Container for project icon with centered alignment. */
+.project-image {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px;
+}
+
+/* Project icon: Large icon representing each project. */
+.project-icon {
+    font-size: 4rem;
+    color: #2563eb;
+}
+
+/* Project content: Text content area that grows to fill available space. */
+.project-content {
+    flex: 1;
+    min-width: 250px;
+}
+
+/* Project content heading: Title for each project. */
+.project-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: #1e40af;
+}
+
+/* Project content paragraph: Description text with line height for readability. */
+.project-content p {
+    margin-bottom: 1rem;
+    line-height: 1.7;
+}
+
+/* Project details list: List of project features/details with removed default styling. */
+.project-details {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+/* Project details list items: Individual details with icon and margin for spacing. */
+.project-details li {
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Project details icons: Checkmark icons with theme color. */
+.project-details i {
+    color: #2563eb;
+}
+
+
+/* ========================================
+   VOLUNTEER SECTION STYLES
+   ======================================== */
+
+/* Volunteer section: Section for volunteer information and sign-up form.
+   Background color provides subtle contrast.
+   Padding and ID allow for anchor linking from navigation. */
+.volunteer-section {
+    background-color: #f8fafc;
+    padding: 3rem 2rem;
+    margin-top: 2rem;
+}
+
+/* Volunteer section heading: Section title with centered text. */
+.volunteer-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #1e40af;
+}
+
+/* Volunteer section paragraph: Introductory text centered with bottom margin. */
+.volunteer-section > p {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    font-size: 1.1rem;
+}
+
+/* Volunteer content: Flexbox container for volunteer info and form.
+   Gap provides spacing between sections.
+   Max-width constrains content width. */
+.volunteer-content {
+    display: flex;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+/* Volunteer info: Section containing volunteer opportunity list.
+   Flex: 1 allows it to grow and fill space.
+   Min-width prevents it from becoming too narrow. */
+.volunteer-info {
+    flex: 1;
+    min-width: 300px;
+    background-color: white;
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+/* Volunteer info heading: Title for volunteer opportunities section. */
+.volunteer-info h3 {
+    margin-bottom: 1rem;
+    color: #1e40af;
+}
+
+/* Volunteer info list: List of opportunities with removed default styling. */
+.volunteer-info ul {
+    list-style: none;
+}
+
+/* Volunteer info list items: Individual opportunities with icon and spacing. */
+.volunteer-info li {
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+/* Volunteer info icons: Heart icons with theme color and flex-shrink to maintain size. */
+.volunteer-info i {
+    color: #2563eb;
+    margin-top: 0.25rem;
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   FORM CONTAINER STYLES
+   ======================================== */
+
+/* Form container: Wrapper for embedded Google Forms.
+   Flex: 2 makes it larger than volunteer info section.
+   Background and padding match site design. */
+.form-container {
+    flex: 2;
+    min-width: 300px;
+    background-color: white;
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+/* Form container heading: Title above embedded form. */
+.form-container h3 {
+    margin-bottom: 0.5rem;
+    color: #1e40af;
+}
+
+/* Form container paragraph: Instructions or notes above form. */
+.form-container p {
+    margin-bottom: 1rem;
+}
+
+/* Form note: Italicized note about placeholder forms with smaller font. */
+.form-note {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 0.5rem;
+}
+
+/* Iframe: Styling for embedded Google Forms.
+   Border-radius rounds corners to match site design.
+   Border provides subtle outline. */
+iframe {
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+
+/* ========================================
+   DONATION SECTION STYLES
+   ======================================== */
+
+/* Donation section: Section encouraging financial support with background color. */
+.donation-section {
+    background-color: white;
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 1000px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+/* Donation section heading: Title with bottom margin and theme color. */
+.donation-section h2 {
+    margin-bottom: 1rem;
+    color: #1e40af;
+}
+
+/* Donation info: Container for donation information with centered text. */
+.donation-info {
+    margin-top: 1rem;
+}
+
+/* Donation info paragraph: Text with larger font for emphasis. */
+.donation-info p {
+    font-size: 1.1rem;
+}
+
+
+/* ========================================
+   NEWS LAYOUT STYLES (NEWS PAGE)
+   ======================================== */
+
+/* News layout: Main container for news page using flexbox for sidebar and content.
+   Max-width constrains layout width.
+   Gap provides spacing between sidebar and main content. */
+.news-layout {
+    display: flex;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    flex-wrap: wrap;
+}
+
+/* News sidebar: Side column with featured content and quick links.
+   Flex-basis sets starting width.
+   Min-width prevents sidebar from becoming too narrow. */
+.news-sidebar {
+    flex: 0 0 300px;
+    min-width: 250px;
+}
+
+/* Sidebar card: Individual card in sidebar with background and padding. */
+.sidebar-card {
+    background-color: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+}
+
+/* Sidebar card heading: Title for each sidebar section. */
+.sidebar-card h3 {
+    margin-bottom: 1rem;
+    color: #1e40af;
+    font-size: 1.2rem;
+}
+
+/* Featured story card: Special styling for featured story with gradient background. */
+.featured-story {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    color: white;
+}
+
+/* Featured story heading: White heading for contrast on gradient background. */
+.featured-story h3,
+.featured-story h4 {
+    color: white;
+}
+
+/* Sidebar image: Container for sidebar icons with centered alignment. */
+.sidebar-image {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* Sidebar image icon: Large star icon for featured content. */
+.sidebar-image i {
+    font-size: 3rem;
+    color: white;
+}
+
+/* Sidebar link: Styled link with icon and hover effect. */
+.sidebar-link {
+    color: white;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    font-weight: 600;
+}
+
+/* Sidebar link hover: Underline on hover for interaction feedback. */
+.sidebar-link:hover {
+    text-decoration: underline;
+}
+
+/* Upcoming events and recent news lists: Remove default list styling and add spacing. */
+.upcoming-events ul,
+.recent-news ul {
+    list-style: none;
+}
+
+/* Upcoming events list items: Each event with padding and border separator. */
+.upcoming-events li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Last upcoming event: Remove border from last item. */
+.upcoming-events li:last-child {
+    border-bottom: none;
+}
+
+/* Upcoming events icons: Calendar icons with theme color. */
+.upcoming-events i {
+    color: #2563eb;
+    margin-right: 0.5rem;
+}
+
+/* Recent news list items: Each link with padding and hover effect. */
+.recent-news li {
+    margin-bottom: 0.75rem;
+}
+
+/* Recent news links: Styled links with theme color and transition. */
+.recent-news a {
+    color: #1e40af;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+/* Recent news link hover: Darker color on hover. */
+.recent-news a:hover {
+    color: #2563eb;
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   NEWS FEED STYLES
+   ======================================== */
+
+/* News feed: Main content area for news articles.
+   Flex: 1 allows it to grow and fill available space. */
+.news-feed {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* News article: Individual article container with background and spacing.
+   Margin-bottom separates articles.
+   Border-left adds colored accent. */
+.news-article {
+    background-color: white;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #2563eb;
+}
+
+/* Article header: Top section of article with icon and metadata.
+   Flexbox layout aligns icon and text. */
+.article-header {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+}
+
+/* Article icon: Large icon representing article topic. */
+.article-icon {
+    flex-shrink: 0;
+}
+
+/* Article icon i: Styling for Font Awesome icons. */
+.article-icon i {
+    font-size: 3rem;
+    color: #2563eb;
+}
+
+/* Article meta: Text metadata (title and date). */
+.article-meta {
+    flex: 1;
+}
+
+/* Article meta heading: Article title with no top margin. */
+.article-meta h3 {
+    margin: 0 0 0.5rem 0;
+    color: #1e40af;
+    font-size: 1.5rem;
+}
+
+/* Article date: Timestamp with gray color and smaller font. */
+.article-date {
+    color: #666;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Article date icon: Clock icon for timestamp. */
+.article-date i {
+    font-size: 0.9rem;
+}
+
+/* Article content: Main body of article with spacing between paragraphs. */
+.article-content {
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+/* Article content paragraphs: Spacing between paragraphs for readability. */
+.article-content p {
+    margin-bottom: 1rem;
+}
+
+/* Blockquote: Styled quote within articles.
+   Border-left creates visual accent.
+   Padding and margin provide spacing.
+   Background color distinguishes from regular text. */
+blockquote {
+    border-left: 4px solid #2563eb;
+    padding-left: 1.5rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    background-color: #f8fafc;
+    padding: 1rem 1rem 1rem 1.5rem;
+    border-radius: 5px;
+}
+
+/* Article tags: Container for category/topic tags. */
+.article-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+/* Tag: Individual tag with background, padding, and rounded corners. */
+.tag {
+    background-color: #e0e7ff;
+    color: #1e40af;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   STORY SUBMISSION STYLES
+   ======================================== */
+
+/* Story submission: Section for user story submission form.
+   Background color and padding create distinct section. */
+.story-submission {
+    background-color: #f8fafc;
+    padding: 2rem;
+    border-radius: 10px;
+    margin-top: 2rem;
+}
+
+/* Story submission heading: Section title with bottom margin. */
+.story-submission h3 {
+    color: #1e40af;
+    margin-bottom: 1rem;
+}
+
+
+/* ========================================
+   ORGANIZATION STORY STYLES (ABOUT PAGE)
+   ======================================== */
+
+/* Organization story: Section containing organization history and mission.
+   Max-width constrains text width for optimal readability. */
+.org-story {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    padding: 2rem;
+}
+
+/* Organization story heading: Section title centered with bottom margin. */
+.org-story h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: #1e40af;
+}
+
+/* Story content paragraphs: Body text with comfortable line height and spacing. */
+.story-content p {
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+
+/* ========================================
+   MISSION & VALUES STYLES (ABOUT PAGE)
+   ======================================== */
+
+/* Mission and values section: Contains organizational values with padding. */
+.mission-values {
+    background-color: #f8fafc;
+    padding: 3rem 2rem;
+    margin-bottom: 3rem;
+}
+
+/* Mission values heading: Section title centered with bottom margin. */
+.mission-values h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: #1e40af;
+}
+
+/* Values grid: Grid layout for value cards that adapts to screen size.
+   Grid-template-columns creates responsive columns that wrap.
+   Gap provides consistent spacing between cards. */
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Value card: Individual card displaying one organizational value.
+   Background, padding, and border-radius create card appearance.
+   Transition enables hover animation. */
+.value-card {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Value card hover: Lifts card and increases shadow on hover. */
+.value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Value card icon: Large icon representing each value. */
+.value-card i {
+    font-size: 3rem;
+    color: #2563eb;
+    margin-bottom: 1rem;
+}
+
+/* Value card heading: Title for each value. */
+.value-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+    color: #1e40af;
+}
+
+/* Value card paragraph: Description of value with appropriate line height. */
+.value-card p {
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   TEAM SECTION STYLES (ABOUT PAGE)
+   ======================================== */
+
+/* Team section: Section displaying team members with padding. */
+.team-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Team section heading: Section title centered with bottom margin. */
+.team-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #1e40af;
+}
+
+/* Team intro: Introductory text about the team, centered with bottom margin. */
+.team-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    font-size: 1.05rem;
+}
+
+/* Team grid: Grid layout for team member cards with responsive columns. */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* Team member: Individual team member card with background and hover effect. */
+.team-member {
+    background-color: #f8fafc;
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Team member hover: Lifts card and adds shadow when user hovers. */
+.team-member:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Member photo: Container for team member photo/icon. */
+.member-photo {
+    margin-bottom: 1rem;
+}
+
+/* Member photo icon: Large user icon placeholder for team member photos. */
+.member-photo i {
+    font-size: 5rem;
+    color: #2563eb;
+}
+
+/* Team member heading: Name of team member. */
+.team-member h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.25rem;
+    color: #1e40af;
+}
+
+/* Member role: Job title/role with theme color and bottom margin. */
+.member-role {
+    color: #2563eb;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+/* Member bio: Biography text with appropriate line height for readability. */
+.member-bio {
+    line-height: 1.7;
+    text-align: left;
+}
+
+
+/* ========================================
+   IMPACT SECTION STYLES (ABOUT PAGE)
+   ======================================== */
+
+/* Impact section: Section displaying impact statistics with gradient background. */
+.impact-section {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    color: white;
+    padding: 3rem 2rem;
+    margin: 3rem 0;
+}
+
+/* Impact section heading: Section title centered with bottom margin. */
+.impact-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* Impact stats: Grid container for statistics with responsive layout. */
+.impact-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Stat box: Individual statistic display with centered text. */
+.stat-box {
+    text-align: center;
+}
+
+/* Stat box icon: Large icon above each statistic. */
+.stat-box i {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Stat number: Large number displaying the statistic value. */
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0.5rem 0;
+}
+
+/* Stat label: Description of the statistic. */
+.stat-label {
+    font-size: 1rem;
+    opacity: 0.95;
+}
+
+
+/* ========================================
+   CONTACT SECTION STYLES (ABOUT PAGE)
+   ======================================== */
+
+/* Contact section: Section for contact information and form.
+   Max-width constrains content width with padding for spacing. */
+.contact-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Contact section heading: Section title centered with bottom margin. */
+.contact-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #1e40af;
+}
+
+/* Contact section paragraph: Introductory text centered with bottom margin. */
+.contact-section > p {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+}
+
+/* Contact layout: Flexbox layout for contact info and form side by side.
+   Gap provides spacing between sections.
+   Flex-wrap allows sections to stack on smaller screens. */
+.contact-layout {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+/* Contact info: Section containing contact details and office hours.
+   Flex: 1 allows it to grow and fill space.
+   Min-width prevents it from becoming too narrow. */
+.contact-info {
+    flex: 1;
+    min-width: 300px;
+    background-color: #f8fafc;
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+/* Contact info heading: Title for contact information section. */
+.contact-info h3 {
+    margin-bottom: 1rem;
+    color: #1e40af;
+}
+
+/* Contact details: Container for contact information items. */
+.contact-details {
+    margin-bottom: 1.5rem;
+}
+
+/* Contact details paragraphs: Each contact item with icon and spacing. */
+.contact-details p {
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Contact details icons: Icons for email, phone, and location. */
+.contact-details i {
+    color: #2563eb;
+    width: 20px;
+}
+
+/* Office hours: Section for business hours information. */
+.office-hours {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #ddd;
+}
+
+/* Office hours heading: Title for office hours section. */
+.office-hours h4 {
+    margin-bottom: 0.75rem;
+    color: #1e40af;
+}
+
+/* Office hours paragraphs: Individual hour entries with spacing. */
+.office-hours p {
+    margin-bottom: 0.5rem;
+}
+
+
+/* ========================================
+   FOOTER STYLES
+   ======================================== */
+
+/* Footer: Site footer with gradient background matching header.
+   Color is white for contrast.
+   Padding provides comfortable spacing.
+   Margin-top creates separation from main content. */
+footer {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+    color: white;
+    padding: 2rem 0 1rem;
+    margin-top: 3rem;
+}
+
+/* Footer content: Main footer content area using grid layout.
+   Grid-template-columns creates responsive columns that adapt to screen size.
+   Gap provides consistent spacing between footer sections. */
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* Footer section: Individual section within footer (Contact, Follow, Quick Links). */
+.footer-section h3 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+/* Footer section paragraphs: Contact information with icon and spacing. */
+.footer-section p {
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Footer section icons: Icons for contact information. */
+.footer-section i {
+    width: 20px;
+}
+
+/* Social links: Container for social media icons with flexbox layout. */
+.social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+/* Social links anchors: Individual social media links with circular background.
+   Width and height create perfect circles.
+   Border-radius makes circles.
+   Transition enables smooth hover effect. */
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: white;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Social links hover: Brightens background and lifts icon on hover. */
+.social-links a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+/* Social links icons: Size for social media icons. */
+.social-links i {
+    font-size: 1.2rem;
+}
+
+/* Footer section lists: Remove default list styling for quick links. */
+.footer-section ul {
+    list-style: none;
+}
+
+/* Footer section list items: Spacing between quick links. */
+.footer-section li {
+    margin-bottom: 0.5rem;
+}
+
+/* Footer section links: Styling for quick links with hover effect. */
+.footer-section a {
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Footer section link hover: Slightly fades link on hover. */
+.footer-section a:hover {
+    opacity: 0.8;
+}
+
+/* Footer bottom: Bottom section of footer with copyright and validation links.
+   Border-top creates visual separation from main footer content.
+   Text-align centers content.
+   Padding provides spacing. */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 1rem;
+    margin-top: 2rem;
+    text-align: center;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+/* Footer bottom paragraph: Copyright text with bottom margin. */
+.footer-bottom p {
+    margin-bottom: 0.5rem;
+}
+
+/* Validation links: Container for HTML and CSS validation links. */
+.validation-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Validation links anchors: Individual validation links with styling. */
+.validation-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+    transition: background-color 0.3s ease;
+}
+
+/* Validation links hover: Adds background on hover for interaction feedback. */
+.validation-links a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN - MEDIA QUERIES
+   ======================================== */
+
+/* Tablet and smaller screens: Adjusts layout for screens 768px and below.
+   This breakpoint targets tablets in portrait mode and smaller devices. */
+@media (max-width: 768px) {
+    /* Header content: Stacks logo and navigation vertically on small screens. */
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    /* Logo: Centers logo and allows it to take full width. */
+    .logo {
+        text-align: center;
+        min-width: 100%;
+    }
+    
+    /* Navigation list: Wraps navigation items and centers them. */
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    /* Hero heading: Reduces font size for smaller screens. */
+    .hero h2 {
+        font-size: 2rem;
+    }
+    
+    /* Hero paragraph: Reduces font size for better fit. */
+    .hero p {
+        font-size: 1rem;
+    }
+    
+    /* Project card: Stacks project content vertically on small screens. */
+    .project-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    /* News layout: Stacks sidebar and content vertically. */
+    .news-layout {
+        flex-direction: column;
+    }
+    
+    /* News sidebar: Takes full width on small screens. */
+    .news-sidebar {
+        flex: 1;
+        width: 100%;
+    }
+    
+    /* Article header: Stacks icon and metadata vertically. */
+    .article-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    /* Contact layout: Stacks contact info and form vertically. */
+    .contact-layout {
+        flex-direction: column;
+    }
+    
+    /* Team grid: Ensures single column on very small screens. */
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Impact stats: Reduces to 2 columns on tablets. */
+    .impact-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile phones: Further adjustments for screens 480px and below.
+   This breakpoint targets mobile phones in portrait orientation. */
+@media (max-width: 480px) {
+    /* Hero heading: Further reduces font size for mobile. */
+    .hero h2 {
+        font-size: 1.5rem;
+    }
+    
+    /* Page header heading: Reduces font size for mobile. */
+    .page-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    /* Navigation links: Reduces padding for smaller touch targets. */
+    nav a {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+    }
+    
+    /* Impact stats: Single column on mobile phones. */
+    .impact-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Stat number: Reduces font size for mobile. */
+    .stat-number {
+        font-size: 2rem;
+    }
+    
+    /* Values grid: Ensures single column on mobile. */
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Highlights grid: Single column on mobile. */
+    .highlights-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Footer content: Single column layout for mobile. */
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    /* Social links: Centers social media icons. */
+    .social-links {
+        justify-content: center;
+    }
+}
